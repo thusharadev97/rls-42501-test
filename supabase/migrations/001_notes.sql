@@ -6,5 +6,6 @@ create table public.notes (
 alter table public.notes enable row level security;
 -- simulate a project where new tables get no automatic Data API grants
 revoke all on public.notes from anon, authenticated, service_role;
+grant select on public.notes to authenticated;
 create policy notes_owner_read on public.notes
   for select to authenticated using (owner_id = auth.uid());
